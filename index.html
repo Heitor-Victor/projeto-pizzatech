@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizz@Tech - Protótipo MVP v2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍕 Pizz@Tech</h1>
+    <p>Gestão Simples para Pizzarias</p>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="showScreen('pedido')">📝 Novo Pedido</button>
+    <button class="nav-btn" onclick="showScreen('lista-pedidos')">👨‍🍳 Cozinha</button>
+    <button class="nav-btn" onclick="showScreen('estoque')">📦 Estoque</button>
+</nav>
+
+<main>
+    <section id="pedido" class="screen active">
+        <div class="card">
+            <h2>Registrar Venda</h2>
+            <p>Selecione a pizza para dar baixa automática nos ingredientes e enviar para a cozinha.</p>
+            
+            <label for="sabor">Sabor da Pizza:</label>
+            <select id="sabor">
+                <option value="calabresa">Calabresa</option>
+                <option value="mussarela">Mussarela</option>
+                <option value="frango">Frango c/ Catupiry</option>
+            </select>
+
+            <label for="quantidade">Quantidade:</label>
+            <input type="number" id="quantidade" value="1" min="1">
+
+            <button class="action-btn" onclick="realizarPedido()">✅ Enviar Pedido</button>
+        </div>
+        <div id="mensagem-sistema" class="msg-box"></div>
+    </section>
+
+    <section id="lista-pedidos" class="screen">
+        <div class="card">
+            <h2>Pedidos em Andamento</h2>
+            <p>Acompanhe e atualize o status dos pedidos.</p>
+            <div id="container-pedidos">
+                <p style="text-align: center; color: #888;">Nenhum pedido registrado ainda.</p>
+            </div>
+            <br>
+            <button class="action-btn secondary" onclick="limparHistorico()">🗑️ Limpar Histórico Concluído</button>
+        </div>
+    </section>
+
+    <section id="estoque" class="screen">
+        <div class="card">
+            <h2>Controle de Estoque</h2>
+            <p>Edite os valores manualmente para corrigir o inventário.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ingrediente</th>
+                        <th>Qtd. Atual</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-estoque">
+                    </tbody>
+            </table>
+            <br>
+            <button class="action-btn" onclick="salvarEstoqueManual()">💾 Salvar Alterações de Estoque</button>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Projeto Interdisciplinar - Ciência da Computação<br>
+    Protótipo MVP v2.0
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
